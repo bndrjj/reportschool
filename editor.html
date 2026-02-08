@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر المستندات - التقارير والشواهد التلقائية</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- QRCode.js for QR codes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body class="editor-page">
+    <!-- Header -->
+    <header class="editor-header">
+        <div class="container">
+            <div class="header-controls">
+                <button class="btn btn-secondary" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                <h1 id="documentTitle">تعديل المستند</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveDocument()">
+                        <i class="fas fa-save"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editor Layout -->
+    <main class="editor-layout">
+        <!-- Left Panel - Editor Controls -->
+        <aside class="editor-sidebar">
+            <div class="sidebar-content">
+                <!-- Section 1: Basic Info -->
+                <div class="editor-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        1. المعلومات الأساسية
+                    </h3>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label>العنوان الرئيسي:</label>
+                            <input type="text" id="mainTitle" placeholder="أدخل العنوان الرئيسي">
+                        </div>
+
+                        <div class="form-group">
+                            <label>اسم المدرسة:</label>
+                            <input type="text" id="schoolNameInput" placeholder="سيتم التعبئة تلقائياً" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>عنوان فرعي (اختياري):</label>
+                            <input type="text" id="subtitle" placeholder="أدخل عنوان فرعي">
+                        </div>
+
+                        <div class="form-group">
+                            <label>التاريخ (اختياري):</label>
+                            <input type="date" id="documentDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label>لقب التوقيع الأول:</label>
+                            <input type="text" id="sig1Title" placeholder="سيتم التعبئة تلقائياً" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>اسم التوقيع الأول:</label>
+                            <input type="text" id="sig1Name" placeholder="سيتم التعبئة تلقائياً" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>لقب التوقيع الثاني:</label>
+                            <input type="text" id="sig2Title" placeholder="سيتم التعبئة تلقائياً" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>اسم التوقيع الثاني:</label>
+                            <input type="text" id="sig2Name" placeholder="سيتم التعبئة تلقائياً" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>استبدال شعار الوزارة (اختياري):</label>
+                            <input type="file" id="customLogo" accept="image/*">
+                            <small>حجم مناسب: 200x200 بكسل</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>إضافة شعار جانب شعار الوزارة (اختياري):</label>
+                            <input type="file" id="additionalLogo" accept="image/*">
+                            <small>حجم مناسب: 200x200 بكسل</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Design Options -->
+                <div class="editor-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-palette"></i>
+                        2. خيارات التصميم
+                    </h3>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label>تصميم الترويسة:</label>
+                            <select id="headerStyle">
+                                <option value="basic">اساسي</option>
+                                <option value="light">فاتح</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>نوع الخط (للمحتوى):</label>
+                            <select id="fontFamily">
+                                <option value="Noto Sans Arabic">Noto Sans</option>
+                                <option value="Cairo">Cairo</option>
+                                <option value="Tajawal">Tajawal</option>
+                                <option value="El Messiri">El Messiri</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>حجم الخط:</label>
+                            <select id="fontSize">
+                                <option value="small">صغير</option>
+                                <option value="medium" selected>عادي</option>
+                                <option value="large">كبير</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>نمط الألوان (للمحتوى):</label>
+                            <select id="colorScheme">
+                                <option value="blue-professional">أزرق احترافي</option>
+                                <option value="green-modern">أخضر حديث</option>
+                                <option value="gray-formal">رمادي رسمي</option>
+                                <option value="aqua-vibrant">ألوان حيوية (Aqua)</option>
+                                <option value="blue-dark">أزرق داكن</option>
+                                <option value="orange-warm">برتقالي دافئ</option>
+                                <option value="purple-elegant">بنفسجي أنيق</option>
+                                <option value="earth-tones">ألوان ترابية</option>
+                                <option value="gray-gradient">تدرج رمادي</option>
+                                <option value="red-tech">أحمر تقني</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Content Builder -->
+                <div class="editor-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tools"></i>
+                        3. بناء المحتوى
+                    </h3>
+                    <div class="section-content">
+                        <div class="content-tools">
+                            <button class="tool-btn" onclick="addHeading()">
+                                <i class="fas fa-heading"></i>
+                                إضافة عنوان
+                            </button>
+                            <button class="tool-btn" onclick="addParagraph()">
+                                <i class="fas fa-paragraph"></i>
+                                إضافة فقرة
+                            </button>
+                            <button class="tool-btn" onclick="addIconBoxes()">
+                                <i class="fas fa-th"></i>
+                                إضافة صناديق بأيقونات (2 أو 3)
+                            </button>
+                            <button class="tool-btn" onclick="addContentBoxes()">
+                                <i class="fas fa-columns"></i>
+                                إضافة صناديق محتوى (2)
+                            </button>
+                            <button class="tool-btn" onclick="addImageQR()">
+                                <i class="fas fa-image"></i>
+                                إضافة صور و qr code
+                            </button>
+                            <button class="tool-btn" onclick="addList()">
+                                <i class="fas fa-list"></i>
+                                إضافة قائمة
+                            </button>
+                            <button class="tool-btn" onclick="addCheckList()">
+                                <i class="fas fa-check-square"></i>
+                                إضافة عناصر ✓✓ مختارة او غير مختارة
+                            </button>
+                            <button class="tool-btn" onclick="addCheckmarks()">
+                                <i class="fas fa-check-double"></i>
+                                إضافة عناصر ✓✓
+                            </button>
+                            <button class="tool-btn" onclick="addTable()">
+                                <i class="fas fa-table"></i>
+                                إضافة جدول
+                            </button>
+                            <button class="tool-btn" onclick="addChart()">
+                                <i class="fas fa-chart-bar"></i>
+                                إضافة رسم بياني
+                            </button>
+                        </div>
+                        <div class="content-hint">
+                            ابدا باضافة المحتوى بالنقر على الازرار اعلاه
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: JSON Import -->
+                <div class="editor-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-code"></i>
+                        4. إنشاء سريع من JSON
+                    </h3>
+                    <div class="section-content">
+                        <button class="btn btn-secondary" onclick="openJSONModal()">
+                            <i class="fas fa-file-code"></i>
+                            إنشاء من JSON
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel - Live Preview -->
+        <section class="preview-panel">
+            <div class="preview-controls">
+                <div class="zoom-controls">
+                    <button onclick="zoomOut()">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <span id="zoomLevel">100%</span>
+                    <button onclick="zoomIn()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="preview-actions">
+                    <button class="btn btn-success" onclick="saveAndPreview()">
+                        <i class="fas fa-eye"></i>
+                        حفظ ومعاينة
+                    </button>
+                    <button class="btn btn-primary" onclick="saveAndClose()">
+                        <i class="fas fa-save"></i>
+                        حفظ وإغلاق
+                    </button>
+                </div>
+            </div>
+            <div class="preview-container" id="livePreview">
+                <!-- Live preview will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- JSON Import Modal -->
+    <div id="jsonModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>استيراد من JSON</h3>
+                <button class="close-modal" onclick="closeJSONModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">
+                    الصق كود JSON هنا لإنشاء المحتوى تلقائياً
+                </p>
+                <textarea id="jsonInput" rows="15" placeholder='{"content": [...]}'></textarea>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="importJSON()">
+                        <i class="fas fa-download"></i>
+                        استيراد
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeJSONModal()">
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal (Full Screen) -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content modal-fullscreen">
+            <div class="modal-header">
+                <h3>معاينة المستند</h3>
+                <button class="close-modal" onclick="closePreviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-toolbar">
+                    <div class="zoom-controls">
+                        <button onclick="previewZoomOut()">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span id="previewZoomLevel">100%</span>
+                        <button onclick="previewZoomIn()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn btn-info" onclick="shareDocument()">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة
+                        </button>
+                        <button class="btn btn-warning" onclick="openPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            فتح PDF
+                        </button>
+                        <button class="btn btn-success" onclick="downloadPDF()">
+                            <i class="fas fa-download"></i>
+                            تحميل PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="fullPreview" class="full-preview-container">
+                    <!-- Full preview will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="templates.js"></script>
+    <script src="preview.js"></script>
+    <script src="pdf-generator.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

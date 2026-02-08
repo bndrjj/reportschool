@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير والشواهد التلقائية</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://tahdiri.com/assets/img/jj.jpg" alt="شعار تحضيري">
+                </div>
+                <h1>التقارير والشواهد التلقائية</h1>
+                <p class="subtitle">من تحضيري</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Welcome Message -->
+        <div class="welcome-section">
+            <h2>اختر مستندًا لتعديله أو قم بإنشاء مستند جديد.</h2>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="createNewDoc">
+                    <i class="fas fa-plus"></i>
+                    إنشاء مستند جديد
+                </button>
+                <button class="btn btn-secondary" id="editSchoolInfo">
+                    <i class="fas fa-school"></i>
+                    تعديل معلومات المدرسة
+                </button>
+                <button class="btn btn-danger" id="deleteAllDocs">
+                    <i class="fas fa-trash-alt"></i>
+                    حذف جميع تقاريري
+                </button>
+            </div>
+        </div>
+
+        <!-- My Documents -->
+        <section class="documents-section">
+            <h2>
+                <i class="fas fa-folder-open"></i>
+                تقاريري
+            </h2>
+            <div id="myDocuments" class="documents-grid">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- Templates -->
+        <section class="templates-section">
+            <h2>
+                <i class="fas fa-layer-group"></i>
+                كل التقارير (قوالب جاهزة)
+            </h2>
+            <div id="templates" class="documents-grid">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+        </section>
+    </main>
+
+    <!-- School Info Modal -->
+    <div id="schoolInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>المعلومات الأساسية</h3>
+                <button class="close-modal" onclick="closeSchoolInfoModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">
+                    يرجى إدخال المعلومات الأساسية للمدرسة أولاً. سيتم استخدامها في جميع التقارير التي يتم إنشاؤها.
+                </p>
+                <form id="schoolInfoForm">
+                    <div class="form-group">
+                        <label for="schoolName">اسم المدرسة: <span class="required">*</span></label>
+                        <input type="text" id="schoolName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature1Title">لقب التوقيع الأول <span class="required">*</span></label>
+                        <input type="text" id="signature1Title" placeholder="مثال: مدير المدرسة" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature1Name">اسم التوقيع الأول <span class="required">*</span></label>
+                        <input type="text" id="signature1Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature2Title">لقب التوقيع الثاني <span class="required">*</span></label>
+                        <input type="text" id="signature2Title" placeholder="مثال: المشرف التربوي" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature2Name">اسم التوقيع الثاني: <span class="required">*</span></label>
+                        <input type="text" id="signature2Name" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            حفظ والمتابعة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة © 2026</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="templates.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
